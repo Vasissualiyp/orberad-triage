@@ -1,5 +1,7 @@
 # orberad-triage
 
+<img src="docs/orberad.svg" align="right" width="72" alt="The logo of Orberad">
+
 See which agents need a look although none of them asked. A plugin of
 [Orberad](https://github.com/Vasissualiyp/orberad).
 
