@@ -7,10 +7,10 @@ import os
 import stat
 from typing import Any
 
-from agentctl_core.model import ids
-from agentctl_core.model.types import Agent
+from orberad.model import ids
+from orberad.model.types import Agent
 
-from actl_triage import runtime
+from orberad_triage import runtime
 
 FIELD_ID = "triage"
 FILE_MAX = 8 * 1024 * 1024

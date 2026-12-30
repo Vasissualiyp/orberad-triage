@@ -1,9 +1,9 @@
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.errors import Refused
+from orberad.agents import records
+from orberad.kernel.errors import Refused
 
-from actl_triage import facts, gitrun, recview, rules
 from conftest import agent, git, repo
+from orberad_triage import facts, gitrun, recview, rules
 
 DIRTY = rules.compile_rules([{"name": "d", "when": {"git_dirty": True}, "flag": "f"}], "t")
 

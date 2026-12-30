@@ -21,7 +21,7 @@ from pathlib import Path
 TEMP = Path(tempfile.gettempdir()).resolve()
 XDG = ("XDG_CONFIG_HOME", "XDG_STATE_HOME", "XDG_DATA_HOME", "XDG_CACHE_HOME")
 TOOLS = ("CLAUDE_CONFIG_DIR", "CODEX_HOME")
-HOMES = ("HOME", "ACTL_HOME", *XDG, *TOOLS)
+HOMES = ("HOME", "ORBERAD_HOME", *XDG, *TOOLS)
 # NAME=/path in an argument: `env HOME=/x`, `tmux -e HOME=/x`, `sh -c "HOME=/x program"`
 GIVEN = re.compile(rf"""(?:^|[\s;&|('"])({"|".join(HOMES)})=['"]?(/[^\s'";&|)]*)""")
 # audit event -> where its command and its environment are among its arguments
@@ -62,9 +62,9 @@ def check_command(command: object) -> None:
 
 
 def _leave_home() -> tempfile.TemporaryDirectory:
-    kept = tempfile.TemporaryDirectory(prefix="actl-test-home-", ignore_cleanup_errors=True)
+    kept = tempfile.TemporaryDirectory(prefix="orberad-test-home-", ignore_cleanup_errors=True)
     home = Path(kept.name)
-    os.environ.update({"HOME": str(home), "ACTL_HOME": str(home / "actl")})
+    os.environ.update({"HOME": str(home), "ORBERAD_HOME": str(home / "orberad")})
     os.environ.update({name: str(home / name.lower()) for name in XDG})
     for name in TOOLS:
         os.environ.pop(name, None)

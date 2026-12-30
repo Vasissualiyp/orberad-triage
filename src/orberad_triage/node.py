@@ -1,10 +1,10 @@
-"""The entry of a machine reached over SSH and of `actl mcp`: node operations and fleet tools."""
+"""The entry of a machine reached over SSH and of `orberad mcp`: node operations and fleet tools."""
 
 from __future__ import annotations
 
 from typing import Any
 
-from actl_triage import shared
+from orberad_triage import shared
 
 
 class TriageNode:

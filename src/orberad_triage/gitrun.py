@@ -19,7 +19,7 @@ import time
 from collections.abc import Mapping
 from pathlib import Path
 
-from actl_triage import runtime, settings
+from orberad_triage import runtime, settings
 
 OUTPUT_MAX = 2 * 1024 * 1024
 _OPTIONS = ("-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null")

@@ -1,7 +1,7 @@
 import pytest
 
-from actl_triage import digest
 from conftest import agent
+from orberad_triage import digest
 
 NOW = 1_735_700_400.0  # 2025-01-01T03:00:00Z
 OLD = "2024-12-30T00:00:00+00:00"

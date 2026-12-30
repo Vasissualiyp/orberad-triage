@@ -4,10 +4,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.errors import Refused
+from orberad.kernel.errors import Refused
 
-from actl_triage import engine, mcp
 from conftest import agent
+from orberad_triage import engine, mcp
 
 SRC = Path(__file__).resolve().parent.parent / "src"
 CALLER = SimpleNamespace(ref=None, record=None, actor=None)
@@ -41,10 +41,11 @@ def test_a_bad_window_is_refused(made):
 
 def test_importing_the_tools_loads_no_surface():
     code = (
-        "import sys; sys.path.insert(0, sys.argv[1]); import actl_triage.mcp, actl_triage.reports, "
-        "actl_triage.status, actl_triage.digest, actl_triage.worktrees; "
-        "print([m for m in sys.modules if m.startswith(tuple('agentctl_core.' + p for p in "
-        "('web', 'cli', 'auth', 'tui'))) or m in ('actl_triage.cli', 'actl_triage.render')])"
+        "import sys; sys.path.insert(0, sys.argv[1]); import orberad_triage.mcp, "
+        "orberad_triage.reports, "
+        "orberad_triage.status, orberad_triage.digest, orberad_triage.worktrees; "
+        "print([m for m in sys.modules if m.startswith(tuple('orberad.' + p for p in "
+        "('web', 'cli', 'auth', 'tui'))) or m in ('orberad_triage.cli', 'orberad_triage.render')])"
     )
     done = subprocess.run(
         [sys.executable, "-P", "-c", code, str(SRC)],

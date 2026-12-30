@@ -5,13 +5,13 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from agentctl_core.kernel.clock import parse
-from agentctl_core.model import ids, state
-from agentctl_core.model.card import place
-from agentctl_core.model.types import Agent
+from orberad.kernel.clock import parse
+from orberad.model import ids, state
+from orberad.model.card import place
+from orberad.model.types import Agent
 
-from actl_triage import digest, status
-from actl_triage.safetext import ago, clean, home_path, scrub
+from orberad_triage import digest, status
+from orberad_triage.safetext import ago, clean, home_path, scrub
 
 
 def _warnings(errors: list) -> list[str]:
@@ -68,7 +68,7 @@ def rules_text(data: Mapping[str, Any]) -> str:
         return "\n".join(_warnings(data["errors"]))
     where = home_path(data["file"])
     if not data["rules"]:
-        return f"No rules. Write some in {where}; `actl triage rules --example` prints a start."
+        return f"No rules. Write some in {where}; `orberad triage rules --example` prints a start."
     out = []
     for rule in data["rules"]:
         when = " ".join(_condition(k, v) for k, v in rule["when"].items())

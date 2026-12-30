@@ -88,7 +88,7 @@ def test_a_program_after_a_fork(tmp_path):
     [
         ["true", f"HOME={OUTSIDE}"],
         ["true", "-e", f"CODEX_HOME={OUTSIDE}"],
-        ["sh", "-c", f"true; ACTL_HOME='{OUTSIDE}' true"],
+        ["sh", "-c", f"true; ORBERAD_HOME='{OUTSIDE}' true"],
     ],
 )
 def test_a_home_among_the_arguments(command, tmp_path):

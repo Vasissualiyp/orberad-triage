@@ -8,14 +8,14 @@ import time
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from agentctl_core.hosts import fleet, inventory
-from agentctl_core.kernel import config
-from agentctl_core.kernel.clock import parse
-from agentctl_core.model import ids
-from agentctl_core.model.types import Agent, HostRow
+from orberad.hosts import fleet, inventory
+from orberad.kernel import config
+from orberad.kernel.clock import parse
+from orberad.model import ids
+from orberad.model.types import Agent, HostRow
 
-from actl_triage import digest, engine, homes, limitlines, recview, runtime, sections
-from actl_triage.safetext import ago
+from orberad_triage import digest, engine, homes, limitlines, recview, runtime, sections
+from orberad_triage.safetext import ago
 
 ASKED = 160
 STRIP = {"the", "run", "runs", "agent", "agents"}

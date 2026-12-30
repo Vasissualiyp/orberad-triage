@@ -3,9 +3,9 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "actl-triage"
+name = "orberad-triage"
 dynamic = ["version"]
-description = "The Triage plugin of agentctl-core."
+description = "The Triage plugin of orberad."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
@@ -16,10 +16,10 @@ dependencies = []
 dev = ["pytest>=8", "pytest-timeout>=2.3", "playwright==1.64.0", "ruff==0.17.4"]
 
 [tool.hatch.version]
-path = "src/actl_triage/__init__.py"
+path = "src/orberad_triage/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/actl_triage"]
+packages = ["src/orberad_triage"]
 
 [tool.ruff]
 line-length = 100

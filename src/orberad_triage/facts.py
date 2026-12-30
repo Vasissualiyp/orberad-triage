@@ -8,14 +8,14 @@ import time
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from agentctl_core.agents import records as agent_records
-from agentctl_core.hosts import inventory, node
-from agentctl_core.kernel.errors import ActlError, Refused
-from agentctl_core.model import ids
+from orberad.agents import records as agent_records
+from orberad.hosts import inventory, node
+from orberad.kernel.errors import OrberadError, Refused
+from orberad.model import ids
 
-from actl_triage import gitrun, runtime
-from actl_triage.conflicts import _live
-from actl_triage.rules import _in_state
+from orberad_triage import gitrun, runtime
+from orberad_triage.conflicts import _live
+from orberad_triage.rules import _in_state
 
 READ_ACTOR = {"surface": "plugin:triage", "human": False, "agent": None, "role": "viewer"}
 KEYS_MAX = 500
@@ -109,7 +109,7 @@ def gather(
         }
     try:
         store.write({"items": keep, "hosts": failed})
-    except (OSError, ActlError) as error:
+    except (OSError, OrberadError) as error:
         rt.log.warning("cannot keep the facts: %s", error)
     return facts, errors
 
@@ -152,7 +152,7 @@ def _remote(
             }
             try:
                 result = node.call(host, "triage.facts", payload, timeout=NODE_TIMEOUT_S)
-            except ActlError as error:
+            except OrberadError as error:
                 text = _said(host, error)
                 errors.append(text)
                 failed[host] = {"at": now, "error": text}
@@ -168,7 +168,7 @@ def _remote(
     return errors, failed
 
 
-def _said(host: str, error: ActlError) -> str:
+def _said(host: str, error: OrberadError) -> str:
     if isinstance(error, Refused) and error.code == "unsupported":
         return f"{host}: triage is not installed there"
     status = getattr(error, "extra", {}).get("status")

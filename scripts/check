@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks of this plugin.  scripts/check lint|unit|js|e2e|fast|full [pytest arguments]
-# PYTHON    an interpreter that has agentctl-core and its development packages (default python3)
+# PYTHON    an interpreter that has orberad and its development packages (default python3)
 # JS_TOOLS  a directory with node_modules/.bin/{prettier,eslint}; without it the JavaScript is only parsed
 set -euo pipefail
 cd "$(dirname "$0")/.."

@@ -14,9 +14,9 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.clock import parse
+from orberad.kernel.clock import parse
 
-from actl_triage import homes, runtime
+from orberad_triage import homes, runtime
 
 PREDICATES = frozenset(
     {

@@ -7,15 +7,15 @@ import time
 from collections.abc import Sequence
 from typing import Any
 
-from agentctl_core.agents import records as agent_records
-from agentctl_core.hosts import inventory, node
-from agentctl_core.kernel import config
-from agentctl_core.kernel.errors import ActlError
-from agentctl_core.model import ids
-from agentctl_core.model.types import Agent
+from orberad.agents import records as agent_records
+from orberad.hosts import inventory, node
+from orberad.kernel import config
+from orberad.kernel.errors import OrberadError
+from orberad.model import ids
+from orberad.model.types import Agent
 
-from actl_triage import gitrun, homes, runtime
-from actl_triage.facts import READ_ACTOR, _said, no_git
+from orberad_triage import gitrun, homes, runtime
+from orberad_triage.facts import READ_ACTOR, _said, no_git
 
 LIMIT_REPOS = 50
 LIMIT_ROWS = 200
@@ -178,7 +178,7 @@ def collect(host: str | None = None, all_hosts: bool = False) -> dict[str, Any]:
         payload = {"actor": READ_ACTOR}
         try:
             result = node.call(name, "triage.worktrees", payload, timeout=NODE_TIMEOUT_S)
-        except ActlError as error:
+        except OrberadError as error:
             errors.append({"host": name, "error": _said(name, error).removeprefix(f"{name}: ")})
             continue
         if result.get("git") is False:

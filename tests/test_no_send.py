@@ -3,10 +3,10 @@
 import ast
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent.parent / "src" / "actl_triage"
+SRC = Path(__file__).resolve().parent.parent / "src" / "orberad_triage"
 ACTS = {"send", "kill", "answer", "set_user_fields", "delete", "start"}
 TARGETS = {"agents", "hosts.route", "route"}
-FORBIDDEN = tuple(f"agentctl_core.{part}" for part in ("web", "cli", "auth", "tui", "mcp"))
+FORBIDDEN = tuple(f"orberad.{part}" for part in ("web", "cli", "auth", "tui", "mcp"))
 
 
 def dotted(node) -> str:
@@ -27,7 +27,7 @@ def test_no_call_acts_on_an_agent():
             acts = isinstance(node, ast.Attribute) and node.attr in ACTS
             if acts and dotted(node.value) in TARGETS:
                 found.append(f"{path.name}:{node.lineno} {dotted(node)}")
-            if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("agentctl_core"):
+            if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("orberad"):
                 found += [
                     f"{path.name}: {a.name}" for a in node.names if a.name in ACTS | {"route"}
                 ]

@@ -1,11 +1,11 @@
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.model.ids import sid
-from agentctl_core.model.types import HostRow
+from orberad.model.ids import sid
+from orberad.model.types import HostRow
 
-from actl_triage import status
 from conftest import agent
+from orberad_triage import status
 
 NOW = 1_735_700_400.0  # 2025-01-01T03:00:00Z
 CONF = [

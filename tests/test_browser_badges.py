@@ -10,9 +10,9 @@ import pytest
 
 pytest.importorskip("playwright.sync_api")
 
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.model.ids import sid
-from agentctl_core.testing import browser, web
+from orberad.kernel.paths import Paths
+from orberad.model.ids import sid
+from orberad.testing import browser, web
 from playwright.sync_api import expect
 
 from world import TREE, home

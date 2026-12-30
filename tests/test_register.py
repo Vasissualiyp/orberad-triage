@@ -4,10 +4,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from agentctl_core.kernel.config import View
+from orberad.kernel.config import View
 
-import actl_triage
-from actl_triage import engine, node, runtime, settings
+import orberad_triage
+from orberad_triage import engine, node, runtime, settings
 
 SRC = Path(__file__).resolve().parent.parent / "src"
 
@@ -55,7 +55,7 @@ def check_shared(api):
 
 def test_everything_is_contributed():
     api = Recorder({})
-    actl_triage.contributor.register(api)
+    orberad_triage.contributor.register(api)
     check_shared(api)
     assert api.names("core.cli", "name") == ["triage"]
     assert api.names("core.workers", "every") == [15.0]
@@ -76,7 +76,7 @@ def test_each_setting_is_of_a_known_class():
 
 def test_no_worker_without_a_period():
     api = Recorder({"pass_s": 0})
-    actl_triage.contributor.register(api)
+    orberad_triage.contributor.register(api)
     assert api.names("core.workers", "id") == []
 
 
@@ -89,13 +89,16 @@ def test_the_node_entry_has_tools_and_node_ops_only():
 
 @pytest.mark.parametrize(
     "modules",
-    ["actl_triage", "actl_triage.node, actl_triage.facts, actl_triage.worktrees, actl_triage.mcp"],
+    [
+        "orberad_triage",
+        "orberad_triage.node, orberad_triage.facts, orberad_triage.worktrees, orberad_triage.mcp",
+    ],
 )
 def test_imports_stay_light(modules):
     code = (
         f"import sys; sys.path.insert(0, sys.argv[1]); import {modules}; "
-        "parts = tuple('agentctl_core.' + p for p in ('web', 'cli', 'auth', 'tui', 'mcp')); "
-        "own = tuple('actl_triage.' + p for p in ('cli', 'render', 'status', 'digest')); "
+        "parts = tuple('orberad.' + p for p in ('web', 'cli', 'auth', 'tui', 'mcp')); "
+        "own = tuple('orberad_triage.' + p for p in ('cli', 'render', 'status', 'digest')); "
         "print([m for m in sys.modules if m.startswith(parts + own)])"
     )
     done = subprocess.run(

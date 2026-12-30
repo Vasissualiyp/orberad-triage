@@ -6,14 +6,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from actl_triage import cli, engine, rules, runtime
 from conftest import agent, repo
+from orberad_triage import cli, engine, rules, runtime
 
 
 @pytest.fixture
 def made(own_home, tmp_path, monkeypatch):
     values = {"rule": [{"name": "d", "when": {"state": "done"}, "flag": "done"}]}
-    rt = runtime.for_tests(tmp_path / "actl", values)
+    rt = runtime.for_tests(tmp_path / "orberad", values)
     path = str(repo(tmp_path, "r"))
     records = [agent("fake-1", cwd=path, state="done", name="otter"), agent("fake-2", cwd=path)]
     monkeypatch.setattr(engine.fleet, "records", lambda **kw: list(records))

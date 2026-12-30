@@ -1,9 +1,9 @@
 import unicodedata
 
-from agentctl_core.model.ids import sid
+from orberad.model.ids import sid
 
-from actl_triage import render, rules
 from conftest import agent
+from orberad_triage import render, rules
 
 NOW = 1_735_700_400.0  # 2025-01-01T03:00:00Z
 HOSTILE = "x\x1b]0;t\x07\r\u202e\x9b"

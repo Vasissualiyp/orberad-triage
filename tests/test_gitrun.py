@@ -6,9 +6,9 @@ import sys
 import time
 from pathlib import Path
 
-from actl_triage import gitrun
+from orberad_triage import gitrun
 
-SRC = Path(__file__).resolve().parent.parent / "src" / "actl_triage"
+SRC = Path(__file__).resolve().parent.parent / "src" / "orberad_triage"
 
 
 def test_argv_and_environment(monkeypatch, tmp_path):
@@ -93,7 +93,7 @@ def test_a_git_that_runs_when_the_program_ends_is_ended_too(monkeypatch, tmp_pat
     fake_git(tmp_path, monkeypatch, f"echo $$ >{note}.part\nmv {note}.part {note}\nexec sleep 60")
     code = (
         "import sys, threading, time, pathlib; sys.path.insert(0, sys.argv[1])\n"
-        "from actl_triage import gitrun\n"
+        "from orberad_triage import gitrun\n"
         "work = lambda: gitrun.git('/', 'status', timeout=50)\n"
         "threading.Thread(target=work, daemon=True).start()\n"
         "while not pathlib.Path(sys.argv[2]).exists(): time.sleep(0.02)\n"

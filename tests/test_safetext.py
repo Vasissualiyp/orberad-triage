@@ -1,4 +1,4 @@
-from actl_triage.safetext import ago, clean, home_path, scrub
+from orberad_triage.safetext import ago, clean, home_path, scrub
 
 
 def test_hostile_text_is_made_plain():

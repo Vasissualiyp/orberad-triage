@@ -1,9 +1,9 @@
 import pytest
-from agentctl_core.agents import records
-from agentctl_core.kernel.errors import Refused
+from orberad.agents import records
+from orberad.kernel.errors import Refused
 
-from actl_triage import runtime, worktrees
 from conftest import agent, git, repo
+from orberad_triage import runtime, worktrees
 
 
 @pytest.fixture

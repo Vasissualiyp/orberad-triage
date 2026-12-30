@@ -1,4 +1,4 @@
-"""`actl triage SUBCOMMAND`: all of it only reads."""
+"""`orberad triage SUBCOMMAND`: all of it only reads."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import json
 import sys
 from typing import Any, TextIO
 
-from actl_triage import digest, render, reports, rules, runtime, status, worktrees
-from actl_triage.safetext import clean, scrub
+from orberad_triage import digest, render, reports, rules, runtime, status, worktrees
+from orberad_triage.safetext import clean, scrub
 
 
 class Command:

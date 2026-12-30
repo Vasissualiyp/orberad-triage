@@ -21,8 +21,8 @@ commands = [
 services = []
 
 [entry]
-python = "actl_triage:contributor"
-node = "actl_triage.node:contributor"
+python = "orberad_triage:contributor"
+node = "orberad_triage.node:contributor"
 
 [uses]
 network = []

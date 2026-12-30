@@ -1,10 +1,10 @@
 import builtins
 import json
 
-from agentctl_core.model import ids
+from orberad.model import ids
 
-from actl_triage import cardfield
 from conftest import agent
+from orberad_triage import cardfield
 
 FLAG = {"rule": "r", "text": "look", "since": None, "notify": False, "escalate": False}
 

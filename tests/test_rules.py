@@ -2,10 +2,10 @@ import tomllib
 from datetime import datetime
 
 import pytest
-from agentctl_core.model.types import Limit
+from orberad.model.types import Limit
 
-from actl_triage import recview, rules, runtime
 from conftest import agent
+from orberad_triage import recview, rules, runtime
 
 NOW = datetime.fromisoformat("2025-01-01T06:00:00+00:00").timestamp()
 

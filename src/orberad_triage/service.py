@@ -5,7 +5,7 @@ from __future__ import annotations
 import copy
 from typing import Any
 
-from actl_triage import runtime
+from orberad_triage import runtime
 
 SERVICE_NAME = "triage.flags"
 SERVICE_VERSION = "1.0"
@@ -20,7 +20,7 @@ class FlagsService:
 
     def _part(self, name: str) -> dict:
         try:
-            from actl_triage import engine
+            from orberad_triage import engine
 
             return copy.deepcopy(engine.current()[name])
         except Exception:

@@ -7,7 +7,7 @@ import time
 from collections.abc import Sequence
 from typing import Any
 
-from agentctl_core.kernel.errors import PointError
+from orberad.kernel.errors import PointError
 
 POINT = "triage.sections"
 BUDGET_S = 5.0

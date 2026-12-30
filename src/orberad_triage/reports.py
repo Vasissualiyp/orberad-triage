@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.hosts import fleet
-from agentctl_core.model import ids, state
-from agentctl_core.model.types import Agent
+from orberad.hosts import fleet
+from orberad.model import ids, state
+from orberad.model.types import Agent
 
-from actl_triage import engine, rules
+from orberad_triage import engine, rules
 
 
 def records_by_ref() -> dict[str, Agent]:

@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from actl_triage import runtime
-from actl_triage.safetext import ago, clean
+from orberad_triage import runtime
+from orberad_triage.safetext import ago, clean
 
 
 def _window(window: Mapping[str, Any], now: float) -> str:

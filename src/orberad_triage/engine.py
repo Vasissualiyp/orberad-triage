@@ -7,12 +7,12 @@ import threading
 from collections.abc import Mapping
 from typing import Any
 
-from agentctl_core.hosts import fleet
-from agentctl_core.kernel.errors import ActlError
-from agentctl_core.model import card, ids
-from agentctl_core.model.types import Agent, Event
+from orberad.hosts import fleet
+from orberad.kernel.errors import OrberadError
+from orberad.model import card, ids
+from orberad.model.types import Agent, Event
 
-from actl_triage import conflicts, facts, recview, rules, runtime
+from orberad_triage import conflicts, facts, recview, rules, runtime
 
 ERRORS_MAX = 20
 FLEET_WAIT_S = 5.0  # how long a pass waits for slow machines
@@ -54,7 +54,7 @@ def _compute(now: float | None) -> tuple[dict[str, Any], dict[str, Agent]]:
 def _write(result: Mapping[str, Any]) -> None:
     try:
         runtime.get().store("flags").write(dict(result))
-    except (OSError, ActlError) as error:
+    except (OSError, OrberadError) as error:
         runtime.get().log.warning("cannot keep the flags: %s", error)
 
 
@@ -129,7 +129,7 @@ def episodes(result: Mapping[str, Any], records_by_ref: Mapping[str, Agent]) -> 
                 notes += 1
             data = {"ref": ref, "rule": flag["rule"]}
             journal.append(Event("triage.flagged", data, scope=ref, origin=ORIGIN))
-        except (OSError, ActlError) as error:  # tried again with the next pass
+        except (OSError, OrberadError) as error:  # tried again with the next pass
             failed.append(error)
             return False
         return True

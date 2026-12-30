@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.contrib import (
+from orberad.kernel.contrib import (
     AssetBundle,
     CardField,
     CliCommand,
@@ -14,15 +14,15 @@ from agentctl_core.kernel.contrib import (
     SettingsSchema,
     Worker,
 )
-from agentctl_core.kernel.lazy import lazy
+from orberad.kernel.lazy import lazy
 
 __version__ = "0.1.0"
 STATIC = Path(__file__).resolve().parent / "static"
 
 
 def shared(api: Any) -> None:
-    """What every process needs, the node and `actl mcp` included: standard library only."""
-    from actl_triage import mcp, runtime, sections, service
+    """What every process needs, the node and `orberad mcp` included: standard library only."""
+    from orberad_triage import mcp, runtime, sections, service
 
     runtime.bind(
         runtime.Runtime(
@@ -41,12 +41,12 @@ def shared(api: Any) -> None:
         None,
         key="id",
         validate=sections.validate,
-        doc="Extra sections of `actl triage status`: {id, title, build(ctx) -> dict, order}",
+        doc="Extra sections of `orberad triage status`: {id, title, build(ctx) -> dict, order}",
     )
     for tool in mcp.tools():
         api.points.contribute("core.mcp_tools", tool)
     for op, target in (("triage.facts", "facts"), ("triage.worktrees", "worktrees")):
-        api.points.contribute("core.node_ops", NodeOp(op, lazy(f"actl_triage.{target}:node_op")))
+        api.points.contribute("core.node_ops", NodeOp(op, lazy(f"orberad_triage.{target}:node_op")))
 
 
 class Triage:
@@ -56,7 +56,7 @@ class Triage:
     optional = ("limits",)
 
     def register(self, api: Any) -> None:
-        from actl_triage import settings
+        from orberad_triage import settings
 
         shared(api)
         api.points.contribute(
@@ -64,15 +64,15 @@ class Triage:
             CliCommand(
                 "triage",
                 "flags, conflicts, worktrees, status and digest of the fleet",
-                "actl_triage.cli:Command",
+                "orberad_triage.cli:Command",
             ),
         )
         every = settings.clean_value("pass_s", api.settings.get("pass_s", 15))
         if every > 0:
-            worker = Worker("triage.flags", run=lazy("actl_triage.engine:run_pass"), every=every)
+            worker = Worker("triage.flags", run=lazy("orberad_triage.engine:run_pass"), every=every)
             api.points.contribute("core.workers", worker)
         field = CardField(
-            "triage", lazy("actl_triage.cardfield:value"), budget_ms=20, refresh="triage.cards"
+            "triage", lazy("orberad_triage.cardfield:value"), budget_ms=20, refresh="triage.cards"
         )
         api.points.contribute("core.card_fields", field)
         api.points.contribute("core.notify_kinds", NotifyKind("triage.flag", "Triage flag"))

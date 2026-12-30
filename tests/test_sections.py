@@ -1,9 +1,9 @@
 import threading
 
 import pytest
-from agentctl_core.kernel.errors import PointError
+from orberad.kernel.errors import PointError
 
-from actl_triage import sections
+from orberad_triage import sections
 
 
 def item(name="jobs", build=lambda ctx: {}, **more):

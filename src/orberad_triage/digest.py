@@ -6,12 +6,12 @@ import re
 from collections.abc import Sequence
 from typing import Any
 
-from agentctl_core.hosts import fleet
-from agentctl_core.kernel.clock import parse
-from agentctl_core.model.types import Agent, HostRow
+from orberad.hosts import fleet
+from orberad.kernel.clock import parse
+from orberad.model.types import Agent, HostRow
 
-from actl_triage import recview, runtime
-from actl_triage.safetext import ago
+from orberad_triage import recview, runtime
+from orberad_triage.safetext import ago
 
 ACTIVE = {"working", "background", "needs_permission", "waiting_input", "error", "limited"}
 QUIET = {"done", "idle", "background", "limited"}

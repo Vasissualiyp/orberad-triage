@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from actl_triage import engine, rules, runtime
-from actl_triage.service import FlagsService
 from conftest import agent, repo
+from orberad_triage import engine, rules, runtime
+from orberad_triage.service import FlagsService
 
 RULES = [
     {"name": "quiet", "when": {"state": "done"}, "flag": "done and unread"},
@@ -26,7 +26,7 @@ def fleet(monkeypatch):
 
 @pytest.fixture
 def made(own_home):
-    return runtime.for_tests(Path(own_home["ACTL_HOME"]), {"rule": RULES})
+    return runtime.for_tests(Path(own_home["ORBERAD_HOME"]), {"rule": RULES})
 
 
 def journal(rt, name):

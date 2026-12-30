@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentctl_core.model import ids, state
-from agentctl_core.model.card import place
-from agentctl_core.model.types import Agent
+from orberad.model import ids, state
+from orberad.model.card import place
+from orberad.model.types import Agent
 
 _FIELDS = (
     "key",

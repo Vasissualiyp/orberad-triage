@@ -6,9 +6,9 @@ import os
 import unicodedata
 from typing import Any
 
-from agentctl_core.kernel.text import strip_ansi
+from orberad.kernel.text import strip_ansi
 
-from actl_triage import homes
+from orberad_triage import homes
 
 # the bidi controls: ALM, LRM, RLM, the embeddings and overrides, the isolates
 _BIDI = frozenset(map(chr, (0x61C, 0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A))))

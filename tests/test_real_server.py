@@ -1,4 +1,4 @@
-"""A real `actl web serve`, a real tmux and core's stand-in agents; a second machine through the
+"""A real `orberad web serve`, a real tmux and core's stand-in agents; a second machine through the
 stand-in ssh. Nothing is contacted."""
 
 from __future__ import annotations
@@ -8,11 +8,11 @@ import time
 from pathlib import Path
 
 import pytest
-from agentctl_core import agents
-from agentctl_core.agents import records
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.model.types import Actor, StartSpec
-from agentctl_core.testing import plugins, twohosts, web
+from orberad import agents
+from orberad.agents import records
+from orberad.kernel.journal import Journal
+from orberad.model.types import Actor, StartSpec
+from orberad.testing import plugins, twohosts, web
 
 from conftest import repo
 from world import TREE, home
@@ -117,7 +117,7 @@ def test_another_machine_with_and_without_the_plugin(own_home, real_tmux_bin, tm
     two = twohosts.make(tmp_path / "two")
     try:
         settings = "[plugins.triage]\npass_s = 0\nfact_ttl_s = 5\n"
-        box1, box2 = (two.homes[n] / "actl" for n in ("box1", "box2"))
+        box1, box2 = (two.homes[n] / "orberad" for n in ("box1", "box2"))
         plugins.home_with(TREE, box1)
         (box1 / "config" / "config.d" / "20-triage.toml").write_text(settings)
         (box1 / "config" / "triage.toml").write_text(RULE.format("uncommitted work"))
@@ -143,7 +143,7 @@ def test_another_machine_with_and_without_the_plugin(own_home, real_tmux_bin, tm
         assert len(found["refs"]) == 2
         flags = two.json("triage", "flags")
         assert sorted(flags["flags"]) == found["refs"] and flags["errors"] == []
-        text = two.actl("triage", "status").stdout
+        text = two.orberad("triage", "status").stdout
         assert "demo-project · box2  [conflict, flagged]" in text, text
         assert two.json("triage", "worktrees", "--all") == {"worktrees": [], "errors": []}
     finally:

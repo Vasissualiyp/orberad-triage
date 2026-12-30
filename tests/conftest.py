@@ -12,24 +12,24 @@ import homeguard
 TOOL_HOMES = {"CLAUDE_CONFIG_DIR": "claude", "CODEX_HOME": "codex"}
 _HOME = Path(os.environ["HOME"])  # homeguard's
 os.environ.update({name: str(_HOME / part) for name, part in TOOL_HOMES.items()})
-HOME_VARIABLES = ("HOME", "ACTL_HOME", *homeguard.XDG, *TOOL_HOMES)
+HOME_VARIABLES = ("HOME", "ORBERAD_HOME", *homeguard.XDG, *TOOL_HOMES)
 AT_IMPORT = {name: os.environ[name] for name in HOME_VARIABLES}
 
 import subprocess  # noqa: E402
 
 import pytest  # noqa: E402
-from agentctl_core.agents import records  # noqa: E402
-from agentctl_core.model.ids import own_host  # noqa: E402
-from agentctl_core.model.types import Agent  # noqa: E402
+from orberad.agents import records  # noqa: E402
+from orberad.model.ids import own_host  # noqa: E402
+from orberad.model.types import Agent  # noqa: E402
 
-from actl_triage import runtime  # noqa: E402
+from orberad_triage import runtime  # noqa: E402
 
-pytest_plugins = ["agentctl_core.testing.isolation"]
+pytest_plugins = ["orberad.testing.isolation"]
 
 
 @pytest.fixture(autouse=True)
 def own_home(isolated, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, str]:
-    """Core's isolation gives HOME, ACTL_HOME and the XDG roots; the tools' homes beside them."""
+    """Core's isolation gives HOME, ORBERAD_HOME and the XDG roots; the tools' homes beside them."""
     for name, part in TOOL_HOMES.items():
         monkeypatch.setenv(name, str(tmp_path / "env" / part))
     return {name: os.environ[name] for name in HOME_VARIABLES}
@@ -38,7 +38,7 @@ def own_home(isolated, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[
 @pytest.fixture
 def rt(own_home):
     records.use(None)
-    yield runtime.for_tests(Path(own_home["ACTL_HOME"]))
+    yield runtime.for_tests(Path(own_home["ORBERAD_HOME"]))
     records.use(None)
 
 

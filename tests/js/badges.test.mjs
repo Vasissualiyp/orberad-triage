@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { conflictsBadge, flagsBadge, register } from '../../src/actl_triage/static/badges.js';
+import { conflictsBadge, flagsBadge, register } from '../../src/orberad_triage/static/badges.js';
 
 const card = (triage) => ({ x: { triage } });
 

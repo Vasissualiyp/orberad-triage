@@ -8,13 +8,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from agentctl_core.kernel.clock import Clock, FakeClock
-from agentctl_core.kernel.config import View
-from agentctl_core.kernel.journal import Journal
-from agentctl_core.kernel.paths import Paths
-from agentctl_core.kernel.store import JsonStore
+from orberad.kernel.clock import Clock, FakeClock
+from orberad.kernel.config import View
+from orberad.kernel.journal import Journal
+from orberad.kernel.paths import Paths
+from orberad.kernel.store import JsonStore
 
-from actl_triage import settings as settings_mod
+from orberad_triage import settings as settings_mod
 
 
 @dataclass
@@ -59,7 +59,7 @@ def setting(name: str) -> Any:
 def for_tests(
     root: Path, values: Mapping[str, Any] | None = None, clock: Clock | None = None
 ) -> Runtime:
-    paths = Paths.from_env({"ACTL_HOME": str(root)})
+    paths = Paths.from_env({"ORBERAD_HOME": str(root)})
     clock = clock or FakeClock()
     rt = Runtime(
         settings=View(dict(values or {})),
