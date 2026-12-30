@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Checks of this plugin.  scripts/check lint|unit|js|e2e|fast|full [pytest arguments]
+# PYTHON    an interpreter that has agentctl-core and its development packages (default python3)
+# JS_TOOLS  a directory with node_modules/.bin/{prettier,eslint}; without it the JavaScript is only parsed
+set -euo pipefail
+cd "$(dirname "$0")/.."
+PY=${PYTHON:-python3}
+
+js_files() { git ls-files -co --exclude-standard -- '*.js' '*.mjs'; }
+
+lint() {
+  "$PY" -m ruff format --check .
+  "$PY" -m ruff check .
+  local f
+  while IFS= read -r f; do node --check "$f"; done < <(js_files)
+  if [[ -n "${JS_TOOLS:-}" && -n "$(js_files)" ]]; then
+    js_files | xargs "$JS_TOOLS/node_modules/.bin/prettier" --check --log-level warn
+  fi
+}
+unit() { "$PY" -m pytest -q -m "not e2e" "$@"; }
+js() {
+  local files=(tests/js/*.test.mjs) # no compgen: the shell of `nix develop` lacks it, and the tests were skipped silently
+  if [[ -e "${files[0]}" ]]; then node --test "${files[@]}"; else echo "check: no JavaScript tests"; fi
+}
+e2e() {
+  local rc=0
+  "$PY" -m pytest -q -m e2e "$@" || rc=$?
+  [[ $rc -eq 5 ]] || return "$rc" # 5: no browser tests here
+}
+
+mode=${1:-fast}
+shift || true
+case "$mode" in
+  lint | unit | js | e2e) "$mode" "$@" ;;
+  fast) lint; unit "$@"; js ;;
+  full) lint; unit; js; e2e ;;
+  *) echo "usage: scripts/check lint|unit|js|e2e|fast|full [pytest arguments]" >&2; exit 2 ;;
+esac
+echo "check $mode: ok"

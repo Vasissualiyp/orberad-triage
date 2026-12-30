@@ -1,0 +1,30 @@
+manifest = 1
+id = "triage"
+name = "Triage"
+version = "0.1.0"
+description = "Flags agents that need a look by your rules, finds agents sharing a checkout, and sums up what the fleet does."
+license = "AGPL-3.0-or-later"
+
+[requires]
+core = ">=1.13,<2"
+
+[optional]
+limits = ">=0.1,<1"
+
+[python]
+dependencies = []
+
+[system]
+commands = [
+  { name = "git", reason = "reads uncommitted changes, branches and worktrees of agents' directories", optional = true, check = ["git", "--version"] },
+]
+services = []
+
+[entry]
+python = "actl_triage:contributor"
+node = "actl_triage.node:contributor"
+
+[uses]
+network = []
+files = ["<config>/triage.toml (read)", "<state>/plugins/triage/ (flags, facts, episodes, published)", "agents' directories and their git repositories (read)"]
+programs = ["git (read-only commands: rev-parse, config, status, worktree list, rev-list)"]
